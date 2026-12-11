@@ -14,8 +14,8 @@ window.POSTPILOT_CONFIG = {
     url: "https://www.facebook.com/profile.php?id=61596576424342"
   },
   // ---- Scheduler server (Q26) — set after the server is deployed ----
-  // e.g. "https://postpilot-server-production.up.railway.app"
-  serverUrl: "",
+  // Live 2026-12-11: https://postpilot-production-e60cdee0.up.railway.app
+  serverUrl: "https://postpilot-production-e60cdee0.up.railway.app",
   // ---- Facebook Developer App (BLOCKER — needs user action, no card) ----
   // Real Facebook posting needs a Facebook Developer App + a Page access
   // token. Create the app at developers.facebook.com, add Facebook Login
@@ -27,7 +27,14 @@ window.POSTPILOT_CONFIG = {
   // 2) Build -> Authentication -> Sign-in method -> Google -> Enable
   // 3) Build -> Firestore Database -> Create (production mode, asia-south1)
   // 4) Project settings -> Your apps -> Web app -> copy firebaseConfig here
-  firebaseConfig: null,
+  firebaseConfig: {
+    apiKey: "AIzaSyDo5Teul4d-lLP-YoL3oABWxMgmW2RMQSw",
+    authDomain: "hrithik-postpilot.firebaseapp.com",
+    projectId: "hrithik-postpilot",
+    storageBucket: "hrithik-postpilot.firebasestorage.app",
+    messagingSenderId: "1040985723435",
+    appId: "1:1040985723435:web:f5483e3f77e48c15b7d06e"
+  },
   demoMode: true
 };
 if (window.POSTPILOT_CONFIG.firebaseConfig && window.POSTPILOT_CONFIG.firebaseConfig.apiKey) {
