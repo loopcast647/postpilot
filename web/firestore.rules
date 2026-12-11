@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // PostPilot: only the signed-in owner (Q7: only the user for now).
+    // Every doc carries ownerUid + ownerEmail; reads/writes are allowed
+    // only to the user who owns the doc. No public reads.
+    match /posts/{id} {
+      allow read, write: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid;
+    }
+    match /pages/{id} {
+      allow read, write: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid;
+    }
+    match /notifications/{id} {
+      allow read, write: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid;
+    }
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

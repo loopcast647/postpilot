@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostPilot — Facebook auto-post scheduler</title>
+<meta name="description" content="PostPilot schedules and publishes your posts on your Facebook Page, even when your phone is off. Free, Google login, light mode.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">Post<span>Pilot</span></div>
+    <div class="tagline">Your Facebook Page, posting on autopilot</div>
+    <div class="spacer"></div>
+    <div class="user-chip hidden" id="userChip">
+      <img id="userPhoto" alt="" referrerpolicy="no-referrer">
+      <span id="userName"></span>
+      <button class="btn btn-small" id="signOutBtn">Sign out</button>
+    </div>
+    <button class="btn btn-primary hidden" id="signInBtn">Sign in with Google</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Login hero -->
+  <section class="card login-hero hidden" id="loginHero">
+    <h1>PostPilot</h1>
+    <p>Schedule posts for your Facebook Page — photo, video, reel or text. Set the first slot time and the gap, add as many posts as you like, and the server publishes them on time, even when your phone and laptop are off.</p>
+    <button class="btn btn-primary" id="signInBtn2">Sign in with Google</button>
+    <p class="muted" style="margin-top:14px">Free forever. Only you can use this app for now.</p>
+  </section>
+
+  <div id="app" class="hidden">
+    <div class="notice notice-amber hidden" id="demoNotice"></div>
+    <div class="notice notice-amber hidden" id="fbNotice"></div>
+
+    <div class="grid2">
+      <!-- Create / schedule post -->
+      <section class="card">
+        <h2>Schedule a post</h2>
+        <p class="muted">One post goes to one Page only. Posts are scheduled — never instant.</p>
+
+        <label>Facebook Page</label>
+        <select id="pageSelect"></select>
+        <button class="btn" id="connectFbBtn" style="margin-top:10px">Connect Facebook</button>
+        <span class="muted" id="fbStatus" style="margin-left:8px"></span>
+
+        <label>Format</label>
+        <div class="format-pills" id="formatPills">
+          <button type="button" class="pill active" data-format="text">Text</button>
+          <button type="button" class="pill" data-format="photo">Photo</button>
+          <button type="button" class="pill" data-format="video">Video</button>
+          <button type="button" class="pill" data-format="reel">Reel</button>
+        </div>
+
+        <label for="postText">Post text</label>
+        <textarea id="postText" placeholder="Write what the post should say… (optional for photo/video/reel)"></textarea>
+
+        <div id="mediaBox" class="hidden">
+          <label for="mediaInput" id="mediaLabel">Upload photo</label>
+          <input type="file" id="mediaInput" accept="image/*">
+          <div id="mediaPreview"></div>
+        </div>
+
+        <label for="captionInput">Caption / hashtags <span class="muted">(optional — PostPilot auto-adds one from the post if you leave it blank)</span></label>
+        <textarea id="captionInput" placeholder="e.g. Majestic lion in the wild 🦁 #Wildlife #Animals" style="min-height:56px"></textarea>
+        <button class="btn btn-small" id="autoCaptionBtn" type="button">Auto-fill caption</button>
+        <span class="muted" id="autoCaptionNote"></span>
+
+        <label class="check"><input type="checkbox" id="previewToggle"> Show preview (optional)</label>
+        <div id="previewBox" class="hidden" style="margin-top:10px"></div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+
+        <h3>Schedule — slots</h3>
+        <div class="row">
+          <div>
+            <label for="slotDate">Day</label>
+            <input type="date" id="slotDate">
+          </div>
+          <div>
+            <label for="slotTime">1st slot time</label>
+            <input type="time" id="slotTime" value="09:00">
+          </div>
+          <div>
+            <label for="gapSelect">Gap after 1st slot</label>
+            <select id="gapSelect">
+              <option value="30">30 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="120">2 hours</option>
+              <option value="180">3 hours</option>
+            </select>
+          </div>
+        </div>
+        <p class="muted">Bulk: add several posts below — each next post is scheduled one gap after the previous one. No fixed count, no schedule limit.</p>
+        <div id="bulkList"></div>
+        <div class="row">
+          <button class="btn" id="addToBulkBtn" type="button">+ Add this post to the queue</button>
+          <button class="btn btn-primary" id="scheduleBtn" type="button">Schedule post</button>
+        </div>
+        <p class="muted" id="scheduleMsg"></p>
+      </section>
+
+      <!-- Dashboard -->
+      <section>
+        <div class="card">
+          <h2>Dashboard</h2>
+          <div class="tabs">
+            <button class="tab active" data-tab="scheduled">Scheduled <span class="count" id="countScheduled"></span></button>
+            <button class="tab" data-tab="posted">Posted history <span class="count" id="countPosted"></span></button>
+            <button class="tab" data-tab="notifications">Notifications <span class="count" id="countNotif"></span></button>
+          </div>
+          <div id="tab-scheduled"></div>
+          <div id="tab-posted" class="hidden"></div>
+          <div id="tab-notifications" class="hidden"></div>
+        </div>
+
+        <div class="card">
+          <h2>How Facebook connect works</h2>
+          <p class="muted">1. Click <b>Connect Facebook</b> → 2. Log in with Facebook → 3. Allow posting to Pages → 4. Pick your Page from the list → 5. Done. You can disconnect any time, and add more Pages later the same way.</p>
+          <p class="muted">Real posting needs a Facebook Developer App + Page token (free, no card). Until that is set up, posts are saved and scheduled, and the server reports them as <b>waiting for Facebook</b> — nothing is posted to Facebook yet.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="footer">PostPilot — free forever · Light mode · One post, one Page</footer>
+
+<!-- Connect Facebook modal -->
+<div id="fbModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50">
+  <div class="card" style="max-width:520px;width:100%;margin:0">
+    <h2>Connect Facebook</h2>
+    <div id="fbModalBody"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="fbModalClose">Close</button>
+      <button class="btn btn-primary hidden" id="fbModalGo">Continue to Facebook</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
