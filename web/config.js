@@ -21,7 +21,7 @@ window.POSTPILOT_CONFIG = {
   // token. Create the app at developers.facebook.com, add Facebook Login
   // + Pages API, get a long-lived Page token and put it in the SERVER's
   // environment (FB_PAGE_ACCESS_TOKEN) — NEVER in this file or the repo.
-  facebookAppId: "", // paste App ID here when the Developer App exists
+  facebookAppId: "2330644227479875", // paste App ID here when the Developer App exists
   // ---- Firebase (free Spark plan) — paste your web-app config here ----
   // 1) console.firebase.google.com -> Create project (Spark, $0, no card)
   // 2) Build -> Authentication -> Sign-in method -> Google -> Enable
